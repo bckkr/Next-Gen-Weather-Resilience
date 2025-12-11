@@ -79,9 +79,15 @@ def address_to_lat_lng(address):
 def shelter_map(lat, lng):
     m = folium.Map(location=[lat, lng], zoom_start=16)
 
-    shelter_data = random.sample(get_nearest_shelter(lat, lng)['results'], 5)
-    # with open('./data/shelters.json', 'r') as json_file:
-    #     shelter_data = random.sample(json.load(json_file)['results'], 5)
+    results = get_nearest_shelter(lat, lng)['results']
+
+    print(results)
+
+    try:
+        shelter_data = random.sample(results, 5)
+    except ValueError:
+        shelter_data = random.sample(results, len(results))
+    
         
     geojson_path = "./data/chennai_data.json"
     with open(geojson_path, 'r') as f:

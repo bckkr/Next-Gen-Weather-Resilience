@@ -143,6 +143,7 @@ def shelter():
 @app.route('/shelter_map_page', methods=['GET'])
 def shelter_map_page():
     location_data = session.get('location_data')  # Retrieve the data from session
+    print(location_data)
     if location_data:
         latitude, longitude = utils.get_lat_long_for_ip()
         map_html = utils.shelter_map(latitude, longitude)
